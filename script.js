@@ -225,18 +225,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function observeReveal() {
+    // Контент не должен оставаться скрытым, если IntersectionObserver не сработал
+    // (например, из-за особенностей браузера или загрузки страницы с якорем).
     const elements = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach(element => element.classList.add("visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.12 });
-    elements.forEach(element => observer.observe(element));
+    elements.forEach((element, index) => {
+      element.classList.add("visible");
+      element.style.transitionDelay = `${Math.min(index * 70, 350)}ms`;
+    });
   }
 
   function closeMenu() {
@@ -267,13 +262,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("data.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Не удалось загрузить data.json: HTTP ${response.status}`);
     siteData = await response.json();
-    renderPhotographer();
-    renderStats();
-    renderGallery();
-    renderServices();
-    renderProcess();
-    renderReviews();
-    renderSocials();
+    // Каждый раздел рендерится независимо: ошибка одного блока не ломает остальные.
+    const renderTasks = [
+      ["профиль фотографа", renderPhotographer],
+      ["статистика", renderStats],
+      ["галерея", renderGallery],
+      ["услуги", renderServices],
+      ["этапы работы", renderProcess],
+      ["отзывы", renderReviews],
+      ["социальные сети", renderSocials]
+    ];
+    for (const [sectionName, render] of renderTasks) {
+      try { render(); }
+      catch (sectionError) { console.error(`Ошибка раздела «${sectionName}»:`, sectionError); }
+    }
     $("#footerDescription").textContent = siteData.photographer?.slogan || "";
     $("#copyright").textContent = `© ${new Date().getFullYear()} ${siteData.settings?.siteName || "YURA PHOTOGRAPHY"}`;
     document.title = siteData.settings?.siteTitle || "YURA PHOTOGRAPHY";
