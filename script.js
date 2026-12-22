@@ -32,6 +32,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     applyTheme(document.body.classList.contains("dark") ? "light" : "dark", true);
   });
 
+  function markMissingImage(img, label) {
+    if (!img || img.dataset.fallbackApplied === "true") return;
+    img.dataset.fallbackApplied = "true";
+    img.classList.add("image-unavailable");
+    const placeholder = document.createElement("div");
+    placeholder.className = "image-placeholder";
+    placeholder.textContent = label || "Фотография будет добавлена позже";
+    img.insertAdjacentElement("afterend", placeholder);
+    img.hidden = true;
+  }
+
   function renderPhotographer() {
     const photographer = siteData.photographer || {};
     const heroImage = $("#heroImage");
@@ -40,6 +51,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (photographer.aboutImage) aboutImage.src = photographer.aboutImage;
     heroImage.alt = (photographer.name || "Фотограф") + " — фотограф";
     aboutImage.alt = (photographer.name || "Фотограф") + " — обо мне";
+    heroImage.addEventListener("error", () => markMissingImage(heroImage, "Портрет фотографа появится здесь"), { once: true });
+    aboutImage.addEventListener("error", () => markMissingImage(aboutImage, "Фотография появится здесь"), { once: true });
     $("#heroTitle").innerHTML = `Привет! Меня зовут ${esc(photographer.name || "Юра")}.<em>${esc(photographer.slogan || "")}</em>`;
     $("#heroDescription").textContent = photographer.description || "";
     $("#aboutText").innerHTML = (Array.isArray(photographer.about) ? photographer.about : [])
@@ -73,6 +86,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const thumbnail = photo.thumbnail || photo.src;
       return `<article class="portfolio-item ${index % 5 === 0 ? "tall" : ""}" data-category="${esc(photo.category || "")}" tabindex="0" role="button" aria-label="Открыть фотографию: ${esc(photo.title || photo.alt || "Фотография")}">
         <img src="${esc(thumbnail)}" data-full="${esc(photo.src)}" alt="${esc(photo.alt || photo.title || "Фотография")}" loading="lazy">
+        <div class="portfolio-image-placeholder">Фотография будет добавлена позже</div>
         <div class="portfolio-overlay"><span>${esc(category?.name || "Фотография")}</span><h3>${esc(photo.title || "")}</h3><span class="view-photo" aria-hidden="true">↗</span></div>
       </article>`;
     }).join("") : '<p class="gallery-empty">Фотографии скоро появятся.</p>';
@@ -80,6 +94,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("#galleryCount").textContent = photos.length
       ? `Показано фотографий: ${photos.length}`
       : "Галерея пока пуста.";
+
+    portfolioGrid.querySelectorAll(".portfolio-item img").forEach(img => {
+      img.addEventListener("error", () => {
+        img.hidden = true;
+        img.parentElement.classList.add("image-missing");
+      }, { once: true });
+      img.addEventListener("load", () => {
+        img.parentElement.classList.remove("image-missing");
+      }, { once: true });
+    });
 
     // Делегирование сохраняет один обработчик независимо от числа фильтров.
     $("#portfolioFilters").addEventListener("click", event => {
@@ -109,9 +133,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const image = item.querySelector("img");
     if (!image) return;
     const source = image.dataset.full || image.currentSrc || image.src;
-    if (!source) return;
+    if (!source || image.hidden || image.naturalWidth === 0) return;
     lastFocusedElement = document.activeElement;
     lightboxImage.alt = image.alt || "Фотография";
+    lightboxImage.onerror = () => {
+      console.error("Не удалось открыть оригинал фотографии:", source);
+      closeLightbox();
+    };
     lightboxImage.src = source;
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
