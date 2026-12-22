@@ -21,16 +21,45 @@
     "aboutImage": "assets/images/yura-photo-2.png"
   },
   "stats": [
-    {"value": "5+", "label": "Лет опыта"},
-    {"value": "200+", "label": "Проведённых съёмок"},
-    {"value": "100%", "label": "Любви к фотографии"}
+    {
+      "value": "5+",
+      "label": "Лет опыта"
+    },
+    {
+      "value": "200+",
+      "label": "Проведённых съёмок"
+    },
+    {
+      "value": "100%",
+      "label": "Любви к фотографии"
+    }
   ],
   "categories": [
-    {"id": "portrait", "name": "Портреты", "tag": "PORTRAIT"},
-    {"id": "event", "name": "Мероприятия", "tag": "EVENT"},
-    {"id": "love", "name": "Love Story", "tag": "LOVE STORY"},
-    {"id": "family", "name": "Семейная съёмка", "tag": "FAMILY"},
-    {"id": "other", "name": "Другое", "tag": "OTHER"}
+    {
+      "id": "portrait",
+      "name": "Портреты",
+      "tag": "PORTRAIT"
+    },
+    {
+      "id": "event",
+      "name": "Мероприятия",
+      "tag": "EVENT"
+    },
+    {
+      "id": "love",
+      "name": "Love Story",
+      "tag": "LOVE STORY"
+    },
+    {
+      "id": "family",
+      "name": "Семейная съёмка",
+      "tag": "FAMILY"
+    },
+    {
+      "id": "other",
+      "name": "Другое",
+      "tag": "OTHER"
+    }
   ],
   "gallery": [
     {
@@ -41,39 +70,127 @@
       "title": "Мир вокруг нас",
       "description": "Творческая фотография",
       "category": "other",
-      "tags": ["арт", "творчество"],
+      "tags": [
+        "арт",
+        "творчество"
+      ],
       "featured": false,
       "order": 1,
       "visible": true
     }
   ],
   "services": [
-    {"id": "individual", "title": "Индивидуальная съёмка", "description": "Портреты, личный бренд и красивые фотографии для себя.", "price": 3000, "priceFrom": true, "icon": "✳", "visible": true, "order": 1},
-    {"id": "love-story", "title": "Love Story", "description": "История вашей пары, искренние эмоции и особенная атмосфера.", "price": 5000, "priceFrom": true, "icon": "♡", "visible": true, "order": 2},
-    {"id": "event", "title": "Мероприятия", "description": "Репортажная съёмка праздников и важных событий.", "price": 4000, "priceFrom": true, "icon": "✦", "visible": true, "order": 3},
-    {"id": "family", "title": "Семейная съёмка", "description": "Тёплые семейные кадры и настоящие эмоции.", "price": 4000, "priceFrom": true, "icon": "◈", "visible": true, "order": 4}
+    {
+      "id": "individual",
+      "title": "Индивидуальная съёмка",
+      "description": "Портреты, личный бренд и красивые фотографии для себя.",
+      "price": 3000,
+      "priceFrom": true,
+      "icon": "✳",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "love-story",
+      "title": "Love Story",
+      "description": "История вашей пары, искренние эмоции и особенная атмосфера.",
+      "price": 5000,
+      "priceFrom": true,
+      "icon": "♡",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "event",
+      "title": "Мероприятия",
+      "description": "Репортажная съёмка праздников и важных событий.",
+      "price": 4000,
+      "priceFrom": true,
+      "icon": "✦",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "family",
+      "title": "Семейная съёмка",
+      "description": "Тёплые семейные кадры и настоящие эмоции.",
+      "price": 4000,
+      "priceFrom": true,
+      "icon": "◈",
+      "visible": true,
+      "order": 4
+    }
   ],
   "process": [
-    {"number": "01", "title": "Заявка", "description": "Вы связываетесь со мной, и мы обсуждаем вашу идею."},
-    {"number": "02", "title": "Подготовка", "description": "Выбираем дату, место, образы и настроение съёмки."},
-    {"number": "03", "title": "Фотосессия", "description": "Встречаемся и создаём красивые фотографии."},
-    {"number": "04", "title": "Результат", "description": "Вы получаете обработанные фотографии."}
+    {
+      "number": "01",
+      "title": "Заявка",
+      "description": "Вы связываетесь со мной, и мы обсуждаем вашу идею."
+    },
+    {
+      "number": "02",
+      "title": "Подготовка",
+      "description": "Выбираем дату, место, образы и настроение съёмки."
+    },
+    {
+      "number": "03",
+      "title": "Фотосессия",
+      "description": "Встречаемся и создаём красивые фотографии."
+    },
+    {
+      "number": "04",
+      "title": "Результат",
+      "description": "Вы получаете обработанные фотографии."
+    }
   ],
   "reviews": [
-    {"id": "review-001", "name": "Анна", "service": "Индивидуальная съёмка", "text": "Очень понравилась съёмка! Было комфортно, легко и весело.", "rating": 5, "visible": true},
-    {"id": "review-002", "name": "Мария и Алексей", "service": "Love Story", "text": "Юра сумел поймать именно те эмоции, которые мы хотели сохранить.", "rating": 5, "visible": true},
-    {"id": "review-003", "name": "Дмитрий", "service": "Репортажная съёмка", "text": "Профессиональный подход, отличная атмосфера и прекрасный результат.", "rating": 5, "visible": true}
+    {
+      "id": "review-001",
+      "name": "Анна",
+      "service": "Индивидуальная съёмка",
+      "text": "Очень понравилась съёмка! Было комфортно, легко и весело.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "review-002",
+      "name": "Мария и Алексей",
+      "service": "Love Story",
+      "text": "Юра сумел поймать именно те эмоции, которые мы хотели сохранить.",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "review-003",
+      "name": "Дмитрий",
+      "service": "Репортажная съёмка",
+      "text": "Профессиональный подход, отличная атмосфера и прекрасный результат.",
+      "rating": 5,
+      "visible": true
+    }
   ],
-  "contacts": {
-    "telegram": "https://t.me/your_username",
-    "vk": "https://vk.com/your_page",
-    "email": "your@email.com",
-    "phone": "",
-    "city": "",
-    "bookingMessage": "Здравствуйте! Хочу записаться на фотосессию."
-  },
+  "contacts": {},
   "socials": [
-    {"name": "Telegram", "url": "https://t.me/your_username", "icon": "tg", "visible": true},
-    {"name": "ВКонтакте", "url": "https://vk.com/your_page", "icon": "vk", "visible": true}
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "url": "",
+      "icon": "telegram",
+      "visible": true
+    },
+    {
+      "id": "max",
+      "name": "MAX",
+      "url": "",
+      "icon": "max",
+      "visible": true
+    },
+    {
+      "id": "vk",
+      "name": "ВКонтакте",
+      "url": "",
+      "icon": "vk",
+      "visible": true
+    }
   ]
 }
