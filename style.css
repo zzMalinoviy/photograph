@@ -41,3 +41,9 @@ button,a,.portfolio-item{-webkit-tap-highlight-color:transparent;-webkit-touch-c
 body.dark .contact-social-panel{background:#ffffff0d;border-color:#ffffff20}
 body.dark .social-profile{background:#ffffff0a;border-color:#ffffff20}
 @media(max-width:720px){.contact-grid-social{grid-template-columns:1fr;gap:30px}.contact-social-panel{padding:24px 18px}.social-profile{min-height:72px}}
+
+
+/* Надёжное отображение контента: разделы не остаются прозрачными,
+   даже если анимационный JavaScript не запустился или наблюдатель недоступен. */
+.reveal{opacity:1;transform:none}
+.reveal.visible{opacity:1;transform:translateY(0)}
