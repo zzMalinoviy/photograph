@@ -12,7 +12,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261222-2">
 </head>
 <body>
 <header class="site-header">
@@ -43,7 +43,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <div class="section-label">01 / ABOUT ME<span class="label-line"></span>НЕМНОГО ОБО МНЕ</div>
 <div class="about-grid">
 <div class="about-image-wrap reveal"><img class="about-image" id="aboutImage" src="assets/images/yura-photo-2.png" alt="Юра — фотограф" loading="lazy"><div class="image-sticker">ПРИВЕТ!<br>ЭТО Я ✳</div></div>
-<div class="about-content reveal"><p class="eyebrow"><span></span>МОЯ ИСТОРИЯ</p><h2>За каждым кадром стоит<em>своя история.</em></h2><div id="aboutText"></div><div class="about-stats" id="aboutStats"></div></div>
+<div class="about-content reveal"><p class="eyebrow"><span></span>МОЯ ИСТОРИЯ</p><h2>За каждым кадром стоит<em>своя история.</em></h2><div id="aboutText"><p>Для меня фотография — это не просто изображение. Это возможность сохранить эмоции, атмосферу и моменты, которые больше никогда не повторятся.</p><p>На съёмках я стараюсь создать комфортную атмосферу, чтобы каждый человек мог быть собой.</p></div><div class="about-stats" id="aboutStats"><div><strong>5+</strong><span>Лет опыта</span></div><div><strong>200+</strong><span>Проведённых съёмок</span></div><div><strong>100%</strong><span>Любви к фотографии</span></div></div></div>
 </div>
 </section>
 <section class="portfolio section-padding" id="works">
@@ -56,17 +56,31 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <section class="services section-padding" id="services">
 <div class="section-label">03 / SERVICES<span class="label-line"></span>ЧТО Я ПРЕДЛАГАЮ</div>
 <div class="section-heading reveal"><h2>Выбери свою<br><em>съёмку.</em></h2><p>Подберём формат съёмки под ваши желания, идеи и настроение.</p></div>
-<div class="services-grid" id="servicesGrid"></div><p class="price-note">Стоимость может зависеть от продолжительности и формата съёмки.</p>
+<div class="services-grid" id="servicesGrid">
+<article class="service-card featured"><span class="service-number">01</span><div class="service-icon">✳</div><h3>Индивидуальная съёмка</h3><p>Портреты, личный бренд и красивые фотографии для себя.</p><div class="service-bottom"><strong>от 3 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
+<article class="service-card"><span class="service-number">02</span><div class="service-icon">♡</div><h3>Love Story</h3><p>История вашей пары, искренние эмоции и особенная атмосфера.</p><div class="service-bottom"><strong>от 5 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
+<article class="service-card"><span class="service-number">03</span><div class="service-icon">✦</div><h3>Мероприятия</h3><p>Репортажная съёмка праздников и важных событий.</p><div class="service-bottom"><strong>от 4 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
+<article class="service-card"><span class="service-number">04</span><div class="service-icon">◈</div><h3>Семейная съёмка</h3><p>Тёплые семейные кадры и настоящие эмоции.</p><div class="service-bottom"><strong>от 4 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
+</div><p class="price-note">Стоимость может зависеть от продолжительности и формата съёмки.</p>
 </section>
 <section class="process section-padding" id="process">
 <div class="section-label">04 / HOW IT WORKS<span class="label-line"></span>ЭТАПЫ РАБОТЫ</div>
 <div class="section-heading reveal"><h2>От идеи до<br><em>готового кадра.</em></h2><p>Всё просто: от первого сообщения до получения готовых фотографий.</p></div>
-<div class="process-grid" id="processGrid"></div>
+<div class="process-grid" id="processGrid">
+<article class="process-step"><span>01</span><h3>Заявка</h3><p>Вы связываетесь со мной, и мы обсуждаем вашу идею.</p></article>
+<article class="process-step"><span>02</span><h3>Подготовка</h3><p>Выбираем дату, место, образы и настроение съёмки.</p></article>
+<article class="process-step"><span>03</span><h3>Фотосессия</h3><p>Встречаемся и создаём красивые фотографии.</p></article>
+<article class="process-step"><span>04</span><h3>Результат</h3><p>Вы получаете обработанные фотографии.</p></article>
+</div>
 </section>
 <section class="reviews section-padding" id="reviews">
 <div class="section-label">05 / REVIEWS<span class="label-line"></span>МНЕНИЕ КЛИЕНТОВ</div>
 <div class="section-heading reveal"><h2>Что говорят<br><em>обо мне.</em></h2><p>Самая приятная часть работы — видеть, насколько фотографии радуют людей.</p></div>
-<div class="reviews-grid" id="reviewsGrid"></div>
+<div class="reviews-grid" id="reviewsGrid">
+<article class="review-card review-highlight"><div class="review-stars">★★★★★</div><p>«Очень понравилась съёмка! Было комфортно, легко и весело.»</p><h3>Анна</h3><span>Индивидуальная съёмка</span></article>
+<article class="review-card"><div class="review-stars">★★★★★</div><p>«Юра сумел поймать именно те эмоции, которые мы хотели сохранить.»</p><h3>Мария и Алексей</h3><span>Love Story</span></article>
+<article class="review-card"><div class="review-stars">★★★★★</div><p>«Профессиональный подход, отличная атмосфера и прекрасный результат.»</p><h3>Дмитрий</h3><span>Репортажная съёмка</span></article>
+</div>
 </section>
 <section class="contacts section-padding" id="contacts">
 <div class="section-label">06 / CONTACTS<span class="label-line"></span>ДАВАЙ ЗНАКОМИТЬСЯ</div>
@@ -88,6 +102,6 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть фотографию">✕</button><img id="lightboxImage" src="" alt="">
 </div>
-<script src="script.js" defer></script>
+<script src="script.js?v=20261222-2" defer></script>
 </body>
 </html>
