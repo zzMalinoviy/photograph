@@ -17,7 +17,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <body>
 <header class="site-header">
 <a href="#home" class="brand"><span class="brand-name">YURA</span><span class="brand-subtitle">PHOTOGRAPHY</span></a>
-<nav class="main-nav" id="mainNav">
+<nav class="main-nav" id="mainNav" aria-label="Основная навигация">
 <a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#works">Портфолио</a><a href="#services">Услуги</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
 </nav>
 <div class="header-actions">
@@ -37,7 +37,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 </div>
 <div class="hero-decoration decoration-one"></div><div class="hero-decoration decoration-two"></div>
 <a href="#about" class="scroll-cue" aria-label="Прокрутить вниз">↓</a>
-<div class="social-links" id="heroSocials"></div>
+<div class="social-links" id="heroSocials" aria-label="Социальные сети"></div>
 </section>
 <section class="about section-padding" id="about">
 <div class="section-label">01 / ABOUT ME<span class="label-line"></span>НЕМНОГО ОБО МНЕ</div>
@@ -49,7 +49,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <section class="portfolio section-padding" id="works">
 <div class="section-label">02 / PORTFOLIO<span class="label-line"></span>ИЗБРАННЫЕ РАБОТЫ</div>
 <div class="section-heading reveal"><h2>Мои любимые<br><em>кадры.</em></h2><p>Каждая фотография — отдельная история, эмоция и момент, который хочется сохранить.</p></div>
-<div class="portfolio-filters" id="portfolioFilters"><button class="filter-btn active" data-filter="all">Все работы</button></div>
+<div class="portfolio-filters" id="portfolioFilters"><button class="filter-btn active" type="button" data-filter="all">Все работы</button></div>
 <div class="portfolio-grid" id="portfolioGrid"><p id="galleryLoading">Загружаем фотографии...</p></div>
 <p class="portfolio-note" id="galleryCount"></p>
 </section>
@@ -70,25 +70,19 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 </section>
 <section class="contacts section-padding" id="contacts">
 <div class="section-label">06 / CONTACTS<span class="label-line"></span>ДАВАЙ ЗНАКОМИТЬСЯ</div>
-<div class="contact-grid">
-<div class="contact-content reveal"><p class="eyebrow"><span></span>БУДЕМ НА СВЯЗИ</p><h2>Давай создадим<br><em>что-то особенное.</em></h2><p>Есть идея для съёмки? Напиши мне! Обсудим детали, выберем дату и создадим фотографии, которые будут радовать тебя.</p><div class="contact-links" id="contactLinks"></div></div>
-<div class="contact-form-wrap reveal">
-<h3>Оставить заявку</h3><p>Расскажи немного о своей идее, и мы обсудим детали съёмки.</p>
-<form class="contact-form" id="contactForm">
-<label for="clientName">Как тебя зовут?</label><input type="text" id="clientName" name="name" placeholder="Твоё имя" autocomplete="name" required>
-<label for="clientContact">Как с тобой связаться?</label><input type="text" id="clientContact" name="contact" placeholder="Telegram или телефон" required>
-<label for="clientService">Тип съёмки</label><select id="clientService" name="service"><option value="">Выбери вариант</option></select>
-<label for="clientMessage">Расскажи о своей идее</label><textarea id="clientMessage" name="message" rows="4" placeholder="Хочу фотосессию..."></textarea>
-<button type="submit" class="primary-button form-button">Отправить заявку <span>↗</span></button>
-<p class="form-message" id="formMessage">Форма отправки будет подключена отдельно.</p>
-</form>
+<div class="contact-grid contact-grid-social">
+<div class="contact-content reveal"><p class="eyebrow"><span></span>БУДЕМ НА СВЯЗИ</p><h2>Давай создадим<br><em>что-то особенное.</em></h2><p>Есть идея для съёмки? Напиши мне в удобном мессенджере или социальной сети. Обсудим детали и выберем дату.</p></div>
+<div class="contact-social-panel reveal">
+<h3>Напиши мне</h3>
+<p>Выбери удобную площадку — кнопка откроет мой профиль.</p>
+<div class="contact-socials" id="contactSocials"></div>
 </div>
 </div>
 </section>
 </main>
 <footer class="site-footer">
 <a href="#home" class="brand"><span class="brand-name">YURA</span><span class="brand-subtitle">PHOTOGRAPHY</span></a>
-<p id="footerDescription">Сохраняю моменты. Создаю истории.</p><div class="social-links" id="footerSocials"></div><a href="#home" class="back-top">НАВЕРХ ↑</a>
+<p id="footerDescription">Сохраняю моменты. Создаю истории.</p><div class="social-links" id="footerSocials" aria-label="Социальные сети"></div><a href="#home" class="back-top">НАВЕРХ ↑</a>
 <div class="footer-bottom"><span id="copyright">© YURA PHOTOGRAPHY</span><span>СОЗДАНО С ЛЮБОВЬЮ ✳</span></div>
 </footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
