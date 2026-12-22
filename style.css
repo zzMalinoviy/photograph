@@ -14,3 +14,30 @@ body.dark{--page:#20232b;--surface:#292d37;--ink:#f7f4ef;--muted:#b8b8bf;--line:
 @media(max-width:380px){.hero h1{font-size:40px}.portfolio-grid{grid-auto-rows:175px}.process-grid{gap:30px 12px}}
 button,a,.portfolio-item{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}button:focus-visible,a:focus-visible,.portfolio-item:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Социальные профили вместо формы заявки */
+.contact-grid-social{grid-template-columns:1.05fr .95fr;align-items:center}
+.contact-social-panel{padding:clamp(25px,4vw,42px);border:1px solid var(--line);border-radius:22px;background:#ffffffd9;box-shadow:0 18px 55px #2525250b}
+.contact-social-panel h3{font:500 30px "Playfair Display",serif}
+.contact-social-panel>p{margin:10px 0 25px;color:var(--muted);font-size:13px;line-height:1.7}
+.contact-socials{display:grid;gap:12px}
+.social-profile{display:flex;align-items:center;gap:14px;min-height:78px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:var(--page);transition:transform .22s,border-color .22s,box-shadow .22s}
+.social-profile:hover{transform:translateY(-3px);border-color:#2457f577;box-shadow:0 12px 25px #2457f515}
+.social-avatar{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;color:white}
+.social-avatar svg,.social-mini svg{width:24px;height:24px;display:block}
+.social-avatar--telegram{background:#229ed9}
+.social-avatar--max{background:#246bfa}
+.social-avatar--vk{background:#0077ff}
+.social-profile-copy{display:flex;flex-direction:column;gap:4px}
+.social-profile-copy strong{font-size:14px}
+.social-profile-copy small{color:var(--muted);font-size:11px}
+.social-profile-arrow{margin-left:auto;color:var(--muted);font-size:21px}
+.social-empty{padding:15px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.7}
+.social-mini{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface);transition:transform .2s}
+.social-mini:hover{transform:translateY(-3px)}
+.social-mini svg{width:17px;height:17px}
+.social-mini--telegram{color:#229ed9}.social-mini--max{color:#246bfa}.social-mini--vk{color:#0077ff}
+body.dark .contact-social-panel{background:#ffffff0d;border-color:#ffffff20}
+body.dark .social-profile{background:#ffffff0a;border-color:#ffffff20}
+@media(max-width:720px){.contact-grid-social{grid-template-columns:1fr;gap:30px}.contact-social-panel{padding:24px 18px}.social-profile{min-height:72px}}
