@@ -143,52 +143,27 @@
       "description": "Вы получаете обработанные фотографии."
     }
   ],
-  "reviews": [
-    {
-      "id": "review-001",
-      "name": "Анна",
-      "service": "Индивидуальная съёмка",
-      "text": "Очень понравилась съёмка! Было комфортно, легко и весело.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "review-002",
-      "name": "Мария и Алексей",
-      "service": "Love Story",
-      "text": "Юра сумел поймать именно те эмоции, которые мы хотели сохранить.",
-      "rating": 5,
-      "visible": true
-    },
-    {
-      "id": "review-003",
-      "name": "Дмитрий",
-      "service": "Репортажная съёмка",
-      "text": "Профессиональный подход, отличная атмосфера и прекрасный результат.",
-      "rating": 5,
-      "visible": true
-    }
-  ],
+  "reviews": [],
   "contacts": {},
   "socials": [
     {
       "id": "telegram",
       "name": "Telegram",
-      "url": "",
+      "url": "https://t.me/Good_WayX",
       "icon": "telegram",
       "visible": true
     },
     {
       "id": "max",
       "name": "MAX",
-      "url": "",
+      "url": "https://max.ru/u/f9LHodD0cOKe7pUTuASo7Mx4mza9DOGPV140dVraCuKz0yiuFZLurzLtNtw",
       "icon": "max",
       "visible": true
     },
     {
       "id": "vk",
       "name": "ВКонтакте",
-      "url": "",
+      "url": "https://vk.com/id883136588",
       "icon": "vk",
       "visible": true
     }
