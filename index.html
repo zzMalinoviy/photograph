@@ -12,7 +12,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225-wheel">
+<link rel="stylesheet" href="style.css?v=20261225-categories">
 </head>
 <body>
 <header class="site-header">
@@ -54,13 +54,12 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <p class="portfolio-note" id="galleryCount"></p>
 </section>
 <section class="services section-padding" id="services">
-<div class="section-label">03 / MY CREATIVE WHEEL<span class="label-line"></span>ЧТО Я МОГУ ПРЕДЛОЖИТЬ</div>
-<div class="section-heading reveal"><h2>Выбери своё<br><em>настроение.</em></h2><p>Выбери направление — вместе найдём формат съёмки, который подойдёт именно тебе.</p></div>
-<div class="services-wheel" id="servicesWheel">
-<div class="wheel-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="wheel-center"><span class="wheel-center-mark">Y</span><strong>ТВОЯ<br>ИСТОРИЯ</strong><small>ВЫБЕРИ ФОРМАТ</small></div>
-<div class="wheel-options" id="servicesGrid" aria-label="Направления съёмки"></div>
-<div class="wheel-detail" id="serviceDetail" aria-live="polite"></div>
+<div class="section-label">03 / SHOOTING CATEGORIES<span class="label-line"></span>ЧТО Я МОГУ ПРЕДЛОЖИТЬ</div>
+<div class="section-heading reveal"><h2>Найди свой<br><em>формат.</em></h2><p>Выбери категорию съёмки слева — справа появится описание и детали. Каждая история начинается с идеи.</p></div>
+<div class="category-selector" id="servicesWheel">
+  <div class="category-list" id="servicesGrid" role="tablist" aria-label="Категории съёмки"></div>
+  <article class="category-info" id="serviceDetail" aria-live="polite"></article>
+  <div class="category-decoration" aria-hidden="true"><span>Y</span><i></i><b></b></div>
 </div>
 </section>
 <section class="process section-padding" id="process">
@@ -103,6 +102,6 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть фотографию">✕</button><img id="lightboxImage" src="" alt="">
 </div>
-<script src="script.js?v=20261225-wheel" defer></script>
+<script src="script.js?v=20261225-categories" defer></script>
 </body>
 </html>
