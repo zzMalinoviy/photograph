@@ -12,7 +12,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261225-responsive">
+<link rel="stylesheet" href="style.css?v=20261225-wheel">
 </head>
 <body>
 <header class="site-header">
@@ -43,7 +43,7 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <div class="section-label">01 / ABOUT ME<span class="label-line"></span>НЕМНОГО ОБО МНЕ</div>
 <div class="about-grid">
 <div class="about-image-wrap reveal"><img class="about-image" id="aboutImage" src="assets/images/yura-photo-2.png" alt="Юра — фотограф" loading="lazy"><div class="image-sticker">ПРИВЕТ!<br>ЭТО Я ✳</div></div>
-<div class="about-content reveal"><p class="eyebrow"><span></span>МОЯ ИСТОРИЯ</p><h2>За каждым кадром стоит<em>своя история.</em></h2><div id="aboutText"><p>Для меня фотография — это не просто изображение. Это возможность сохранить эмоции, атмосферу и моменты, которые больше никогда не повторятся.</p><p>На съёмках я стараюсь создать комфортную атмосферу, чтобы каждый человек мог быть собой.</p></div><div class="about-stats" id="aboutStats"><div><strong>5+</strong><span>Лет опыта</span></div><div><strong>200+</strong><span>Проведённых съёмок</span></div><div><strong>100%</strong><span>Любви к фотографии</span></div></div></div>
+<div class="about-content reveal"><p class="eyebrow"><span></span>МОЯ ИСТОРИЯ</p><h2>За каждым кадром стоит<em>своя история.</em></h2><div id="aboutText"><p>Для меня фотография — это не просто изображение. Это возможность сохранить эмоции, атмосферу и моменты, которые больше никогда не повторятся.</p><p>На съёмках я стараюсь создать комфортную атмосферу, чтобы каждый человек мог быть собой.</p></div><div class="about-stats" id="aboutStats"><div><strong>3+</strong><span>Лет опыта</span></div><div><strong>150+</strong><span>Проведённых съёмок</span></div><div><strong>100%</strong><span>Любви к фотографии</span></div></div></div>
 </div>
 </section>
 <section class="portfolio section-padding" id="works">
@@ -54,14 +54,14 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <p class="portfolio-note" id="galleryCount"></p>
 </section>
 <section class="services section-padding" id="services">
-<div class="section-label">03 / SERVICES<span class="label-line"></span>ЧТО Я ПРЕДЛАГАЮ</div>
-<div class="section-heading reveal"><h2>Выбери свою<br><em>съёмку.</em></h2><p>Подберём формат съёмки под ваши желания, идеи и настроение.</p></div>
-<div class="services-grid" id="servicesGrid">
-<article class="service-card featured"><span class="service-number">01</span><div class="service-icon">✳</div><h3>Индивидуальная съёмка</h3><p>Портреты, личный бренд и красивые фотографии для себя.</p><div class="service-bottom"><strong>от 3 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
-<article class="service-card"><span class="service-number">02</span><div class="service-icon">♡</div><h3>Love Story</h3><p>История вашей пары, искренние эмоции и особенная атмосфера.</p><div class="service-bottom"><strong>от 5 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
-<article class="service-card"><span class="service-number">03</span><div class="service-icon">✦</div><h3>Мероприятия</h3><p>Репортажная съёмка праздников и важных событий.</p><div class="service-bottom"><strong>от 4 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
-<article class="service-card"><span class="service-number">04</span><div class="service-icon">◈</div><h3>Семейная съёмка</h3><p>Тёплые семейные кадры и настоящие эмоции.</p><div class="service-bottom"><strong>от 4 000 ₽</strong><a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a></div></article>
-</div><p class="price-note">Стоимость может зависеть от продолжительности и формата съёмки.</p>
+<div class="section-label">03 / MY CREATIVE WHEEL<span class="label-line"></span>ЧТО Я МОГУ ПРЕДЛОЖИТЬ</div>
+<div class="section-heading reveal"><h2>Выбери своё<br><em>настроение.</em></h2><p>Выбери направление — вместе найдём формат съёмки, который подойдёт именно тебе.</p></div>
+<div class="services-wheel" id="servicesWheel">
+<div class="wheel-orbit" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="wheel-center"><span class="wheel-center-mark">Y</span><strong>ТВОЯ<br>ИСТОРИЯ</strong><small>ВЫБЕРИ ФОРМАТ</small></div>
+<div class="wheel-options" id="servicesGrid" aria-label="Направления съёмки"></div>
+<div class="wheel-detail" id="serviceDetail" aria-live="polite"></div>
+</div>
 </section>
 <section class="process section-padding" id="process">
 <div class="section-label">04 / HOW IT WORKS<span class="label-line"></span>ЭТАПЫ РАБОТЫ</div>
@@ -103,6 +103,6 @@ try { if (localStorage.getItem("yura-theme") === "dark") document.documentElemen
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть фотографию">✕</button><img id="lightboxImage" src="" alt="">
 </div>
-<script src="script.js?v=20261224-socials" defer></script>
+<script src="script.js?v=20261225-wheel" defer></script>
 </body>
 </html>
