@@ -338,3 +338,45 @@ body.dark .services{background:radial-gradient(circle at 50% 52%,#343a4b 0,#292e
 .social-mini img{border-radius:12px}
 .social-avatar{overflow:hidden;padding:0}
 .social-mini{overflow:hidden;padding:0}
+
+
+/* Final override: clean, consistent app-icon buttons in hero and footer */
+.social-links a.social-mini,
+.social-links a.social-mini:visited{
+  display:grid;
+  place-items:center;
+  flex:0 0 44px;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  box-shadow:0 4px 14px #00000020;
+  line-height:0;
+}
+.social-links a.social-mini img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:14px;
+}
+.social-links a.social-mini:hover{
+  transform:translateY(-3px) scale(1.06);
+  box-shadow:0 8px 20px #0000002b;
+}
+.social-links a.social-mini:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:4px;
+}
+@media(max-width:720px){
+  .social-links a.social-mini{
+    flex-basis:42px;
+    width:42px;
+    min-width:42px;
+    height:42px;
+  }
+}
