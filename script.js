@@ -228,9 +228,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const socialIcons = {
-    telegram: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#229ED9"/><path fill="#fff" d="M36.8 13.2 31.7 36c-.4 1.6-1.4 2-2.8 1.1l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-8 14.3-12.9c.6-.6-.1-.9-.9-.3L12.2 25.7l-7.5-2.3c-1.6-.5-1.6-1.7.3-2.4l29.2-11.3c1.4-.5 2.8.4 2.6 3.5Z"/></svg>',
-    max: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#246BFA"/><path fill="#fff" d="M24 8.5c-9 0-16 6.1-16 14.2 0 3.9 1.7 7.3 4.5 9.8l-1.1 5.2c-.2 1 .8 1.6 1.6 1.1l5.3-2.8c1.8.5 3.7.8 5.7.8 9 0 16-6.1 16-14.2S33 8.5 24 8.5Zm-2.1 20.8-5.7-6 14.2-7.8-7.6 13.6c-.3.6-.7.6-.9.2Z"/></svg>',
-    vk: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0077FF"/><path fill="#fff" d="M11 16h5.5c.4 6 2.7 8.7 4.6 9.2V16h5.1v5.1c1.9-.2 4-2.6 4.7-5.1h5.1c-.4 2.1-2.4 4.6-4.1 5.8 1.8.9 4.4 3.2 5.2 6.5h-5.6c-.8-2.4-3.1-4.3-5.3-4.5v4.5h-1c-8.5 0-13.2-5.8-13.2-12.3Z"/></svg>'
+    telegram: '<img src="assets/telegram-svgrepo-com.svg" alt="" aria-hidden="true" loading="lazy">',
+    max: '<img src="assets/max.svg" alt="" aria-hidden="true" loading="lazy">',
+    vk: '<img src="assets/vk-v2-svgrepo-com.svg" alt="" aria-hidden="true" loading="lazy">'
   };
 
   function normalizeSocialType(social) {
