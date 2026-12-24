@@ -174,31 +174,38 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   function renderServices() {
-    const services = (Array.isArray(siteData.services) ? siteData.services : [])
-      .filter(service => service && service.visible !== false)
-      .sort((a, b) => (a.order || 0) - (b.order || 0));
-    $("#servicesGrid").innerHTML = services.map((service, index) =>
-      `<article class="service-card ${index === 0 ? "featured" : ""}">
-        <span class="service-number">${String(index + 1).padStart(2, "0")}</span>
-        <div class="service-icon">${esc(service.icon || "✳")}</div>
-        <h3>${esc(service.title)}</h3><p>${esc(service.description)}</p>
-        <div class="service-bottom">
-          <strong>${service.priceFrom ? "от " : ""}${Number(service.price || 0).toLocaleString("ru-RU")} ${esc(siteData.settings?.currency || "₽")}</strong>
-          <a href="#contacts">ОБСУДИТЬ СЪЁМКУ ↗</a>
-        </div>
-      </article>`
+    const services = (Array.isArray(siteData.services) ? siteData.services : []).filter(service => service && service.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+    const wheel = $("#servicesWheel"), options = $("#servicesGrid"), detail = $("#serviceDetail");
+    if (!wheel || !options || !detail) return;
+    const symbols = ["✳", "♡", "✦", "◈", "⌁", "✧"];
+    options.innerHTML = services.map((service, index) =>
+      '<button class="wheel-option ' + (index === 0 ? "active" : "") + '" type="button" data-service-index="' + index + '" aria-pressed="' + (index === 0) + '">' +
+      '<span class="wheel-option-icon">' + esc(service.icon || symbols[index % symbols.length]) + '</span>' +
+      '<span class="wheel-option-name">' + esc(service.title) + '</span>' +
+      '<span class="wheel-option-number">' + String(index + 1).padStart(2, "0") + '</span></button>'
     ).join("");
+    const selectService = index => {
+      const service = services[index]; if (!service) return;
+      options.querySelectorAll(".wheel-option").forEach((button, buttonIndex) => {
+        const active = buttonIndex === index; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active));
+      });
+      detail.innerHTML = '<span class="wheel-detail-kicker">' + String(index + 1).padStart(2, "0") + '/ НАПРАВЛЕНИЕ</span>' +
+        '<h3>' + esc(service.title) + '</h3><p>' + esc(service.description || "Обсудим идею и подберём подходящий формат съёмки.") + '</p>' +
+        '<a href="#contacts">ОБСУДИТЬ ИДЕЮ <span>↗</span></a>';
+      wheel.style.setProperty("--active-wheel-index", index);
+    };
+    options.onclick = event => { const button = event.target.closest("[data-service-index]"); if (button) selectService(Number(button.dataset.serviceIndex)); };
+    if (services.length) selectService(0);
   }
-
   function renderProcess() {
     $("#processGrid").innerHTML = (Array.isArray(siteData.process) ? siteData.process : [])
       .map(step => `<article class="process-step"><span>${esc(step.number)}</span><h3>${esc(step.title)}</h3><p>${esc(step.description)}</p></article>`).join("");
   }
 
   const socialIcons = {
-    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3 1.3Z"/></svg>',
-    max: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c-5.5 0-9.8 3.8-9.8 8.8 0 2.4 1 4.5 2.7 6.1l-.7 3.2c-.1.6.5 1 1 .7l3.3-1.7c1.1.3 2.3.5 3.5.5 5.5 0 9.8-3.8 9.8-8.8S17.5 2.2 12 2.2Zm-1.1 13.1-3.5-3.7 8.8-4.8-4.7 8.4c-.2.4-.4.4-.6.1Z"/></svg>',
-    vk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.2 7.2h3.1c.2 3.5 1.6 5 2.7 5.3V7.2h2.9v3c1.1-.1 2.3-1.5 2.7-3h2.9c-.2 1.2-1.4 2.7-2.4 3.4 1 .5 2.5 1.8 3 3.8h-3.2c-.5-1.4-1.8-2.5-3-2.6v2.6H11C6.1 14.4 3.4 11 3.2 7.2Z"/></svg>'
+    telegram: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#229ED9"/><path fill="#fff" d="M36.8 13.2 31.7 36c-.4 1.6-1.4 2-2.8 1.1l-7.7-5.7-3.7 3.6c-.4.4-.8.8-1.6.8l.6-8 14.3-12.9c.6-.6-.1-.9-.9-.3L12.2 25.7l-7.5-2.3c-1.6-.5-1.6-1.7.3-2.4l29.2-11.3c1.4-.5 2.8.4 2.6 3.5Z"/></svg>',
+    max: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#246BFA"/><path fill="#fff" d="M24 8.5c-9 0-16 6.1-16 14.2 0 3.9 1.7 7.3 4.5 9.8l-1.1 5.2c-.2 1 .8 1.6 1.6 1.1l5.3-2.8c1.8.5 3.7.8 5.7.8 9 0 16-6.1 16-14.2S33 8.5 24 8.5Zm-2.1 20.8-5.7-6 14.2-7.8-7.6 13.6c-.3.6-.7.6-.9.2Z"/></svg>',
+    vk: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0077FF"/><path fill="#fff" d="M11 16h5.5c.4 6 2.7 8.7 4.6 9.2V16h5.1v5.1c1.9-.2 4-2.6 4.7-5.1h5.1c-.4 2.1-2.4 4.6-4.1 5.8 1.8.9 4.4 3.2 5.2 6.5h-5.6c-.8-2.4-3.1-4.3-5.3-4.5v4.5h-1c-8.5 0-13.2-5.8-13.2-12.3Z"/></svg>'
   };
 
   function normalizeSocialType(social) {
