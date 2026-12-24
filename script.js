@@ -174,29 +174,54 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   function renderServices() {
-    const services = (Array.isArray(siteData.services) ? siteData.services : []).filter(service => service && service.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
-    const wheel = $("#servicesWheel"), options = $("#servicesGrid"), detail = $("#serviceDetail");
-    if (!wheel || !options || !detail) return;
+    const services = (Array.isArray(siteData.services) ? siteData.services : [])
+      .filter(service => service && service.visible !== false)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    const selector = $("#servicesWheel");
+    const options = $("#servicesGrid");
+    const detail = $("#serviceDetail");
+    if (!selector || !options || !detail) return;
     const symbols = ["✳", "♡", "✦", "◈", "⌁", "✧"];
     options.innerHTML = services.map((service, index) =>
-      '<button class="wheel-option ' + (index === 0 ? "active" : "") + '" type="button" data-service-index="' + index + '" aria-pressed="' + (index === 0) + '">' +
-      '<span class="wheel-option-icon">' + esc(service.icon || symbols[index % symbols.length]) + '</span>' +
-      '<span class="wheel-option-name">' + esc(service.title) + '</span>' +
-      '<span class="wheel-option-number">' + String(index + 1).padStart(2, "0") + '</span></button>'
+      '<button class="category-tab' + (index === 0 ? ' active' : '') + '" type="button" role="tab" data-service-index="' + index + '" aria-selected="' + (index === 0) + '" aria-controls="serviceDetail">' +
+      '<span class="category-tab-icon">' + esc(service.icon || symbols[index % symbols.length]) + '</span>' +
+      '<span class="category-tab-copy"><small>КАТЕГОРИЯ / ' + String(index + 1).padStart(2, "0") + '</small><strong>' + esc(service.title) + '</strong></span>' +
+      '<span class="category-tab-arrow">↗</span></button>'
     ).join("");
     const selectService = index => {
-      const service = services[index]; if (!service) return;
-      options.querySelectorAll(".wheel-option").forEach((button, buttonIndex) => {
-        const active = buttonIndex === index; button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active));
+      const service = services[index];
+      if (!service) return;
+      options.querySelectorAll(".category-tab").forEach((button, buttonIndex) => {
+        const active = buttonIndex === index;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
       });
-      detail.innerHTML = '<span class="wheel-detail-kicker">' + String(index + 1).padStart(2, "0") + '/ НАПРАВЛЕНИЕ</span>' +
-        '<h3>' + esc(service.title) + '</h3><p>' + esc(service.description || "Обсудим идею и подберём подходящий формат съёмки.") + '</p>' +
-        '<a href="#contacts">ОБСУДИТЬ ИДЕЮ <span>↗</span></a>';
-      wheel.style.setProperty("--active-wheel-index", index);
+      detail.innerHTML =
+        '<div class="category-info-top"><span>НАПРАВЛЕНИЕ / ' + String(index + 1).padStart(2, "0") + '</span><span class="category-info-symbol">' + esc(service.icon || symbols[index % symbols.length]) + '</span></div>' +
+        '<h3>' + esc(service.title) + '</h3>' +
+        '<p>' + esc(service.description || "Обсудим идею и подберём подходящий формат съёмки.") + '</p>' +
+        '<div class="category-info-bottom"><span>ТВОЯ ИСТОРИЯ — МОЙ ВЗГЛЯД</span><a href="#contacts">ОБСУДИТЬ СЪЁМКУ <b>↗</b></a></div>';
+      detail.classList.remove("category-info-enter");
+      void detail.offsetWidth;
+      detail.classList.add("category-info-enter");
+      selector.style.setProperty("--selected-category", index);
     };
-    options.onclick = event => { const button = event.target.closest("[data-service-index]"); if (button) selectService(Number(button.dataset.serviceIndex)); };
+    options.onclick = event => {
+      const button = event.target.closest("[data-service-index]");
+      if (button) selectService(Number(button.dataset.serviceIndex));
+    };
+    options.onkeydown = event => {
+      const button = event.target.closest("[data-service-index]");
+      if (!button || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      event.preventDefault();
+      const next = (Number(button.dataset.serviceIndex) + (event.key === "ArrowDown" ? 1 : -1) + services.length) % services.length;
+      selectService(next);
+      options.querySelector('[data-service-index="' + next + '"]')?.focus();
+    };
     if (services.length) selectService(0);
   }
+
   function renderProcess() {
     $("#processGrid").innerHTML = (Array.isArray(siteData.process) ? siteData.process : [])
       .map(step => `<article class="process-step"><span>${esc(step.number)}</span><h3>${esc(step.title)}</h3><p>${esc(step.description)}</p></article>`).join("");
