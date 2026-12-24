@@ -195,18 +195,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       .map(step => `<article class="process-step"><span>${esc(step.number)}</span><h3>${esc(step.title)}</h3><p>${esc(step.description)}</p></article>`).join("");
   }
 
-  function renderReviews() {
-    $("#reviewsGrid").innerHTML = (Array.isArray(siteData.reviews) ? siteData.reviews : [])
-      .filter(review => review && review.visible !== false)
-      .map((review, index) => {
-        const rating = Math.max(0, Math.min(5, Number(review.rating) || 5));
-        return `<article class="review-card ${index === 0 ? "review-highlight" : ""}">
-          <div class="review-stars" aria-label="Оценка: ${rating} из 5">${"★".repeat(rating)}</div>
-          <p>“${esc(review.text)}”</p><h3>${esc(review.name)}</h3><span>${esc(review.service)}</span>
-        </article>`;
-      }).join("");
-  }
-
   const socialIcons = {
     telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 4.3 18.5 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.3 1.3Z"/></svg>',
     max: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c-5.5 0-9.8 3.8-9.8 8.8 0 2.4 1 4.5 2.7 6.1l-.7 3.2c-.1.6.5 1 1 .7l3.3-1.7c1.1.3 2.3.5 3.5.5 5.5 0 9.8-3.8 9.8-8.8S17.5 2.2 12 2.2Zm-1.1 13.1-3.5-3.7 8.8-4.8-4.7 8.4c-.2.4-.4.4-.6.1Z"/></svg>',
@@ -297,7 +285,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       ["галерея", renderGallery],
       ["услуги", renderServices],
       ["этапы работы", renderProcess],
-      ["отзывы", renderReviews],
       ["социальные сети", renderSocials]
     ];
     for (const [sectionName, render] of renderTasks) {
